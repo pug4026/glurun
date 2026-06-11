@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GluRun AI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app">
+
+    <section class="hero">
+      <div>
+        <p class="tag">AI Healthcare Running Coach</p>
+        <h1>🏃‍♀️ GluRun AI</h1>
+        <p class="subtitle">
+          BMI와 식사 정보를 기반으로 식후 혈당 스파이크를 예측하고,
+          맞춤형 러닝 코스를 추천합니다.
+        </p>
+      </div>
+      <div class="hero-card">
+        <span>오늘의 목표</span>
+        <strong>혈당 피크 낮추기</strong>
+      </div>
+    </section>
+
+    <section class="input-card">
+      <h2>내 정보 입력</h2>
+
+      <label>BMI</label>
+      <input type="number" id="bmi" placeholder="예: 24">
+
+      <label>식사 메뉴</label>
+      <select id="meal">
+        <option value="70">돈까스</option>
+        <option value="50">비빔밥</option>
+        <option value="80">치킨</option>
+        <option value="30">샐러드</option>
+      </select>
+      
+      <label>운동 시작 시간</label>
+<select id="startTime">
+  <option value="0">식후 바로</option>
+  <option value="15">식후 15분</option>
+  <option value="30">식후 30분</option>
+  <option value="45">식후 45분</option>
+</select>
+
+<label>운동 종류</label>
+<select id="exerciseType">
+  <option value="walk">빠른 걷기</option>
+  <option value="jog">Zone 2 조깅</option>
+  <option value="interval">인터벌 러닝</option>
+</select>
+
+      <button onclick="analyze()">혈당 스파이크 분석하기</button>
+    </section>
+
+    <section id="result" class="result-area"></section>
+
+    <section class="chart-card">
+      <canvas id="glucoseChart"></canvas>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
